@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>蔗糖飞机杯™ — 手搓的甜，不烧心</title>
+<title>蔗糖飞机杯™ — 手搓的甜，甜到过年</title>
 <style>
 :root{
   --bamboo:#3e8e4e; --bamboo-d:#1f5c33; --bamboo-l:#a8d5b0;
@@ -49,7 +49,7 @@ h2{font-size:clamp(1.9rem,4.5vw,3.2rem);line-height:1.15;margin:16px 0 14px;font
 .cane:nth-child(5){animation-delay:-2.8s;height:20vh}
 .cane:nth-child(6){animation-delay:-3.5s;height:28vh}
 .cane:nth-child(7){animation-delay:-4.2s;height:24vh}
-#hero > *:not(.cane-row){position:relative;z-index:2}
+#hero > *:not(.cane-row):not(#fw){position:relative;z-index:2}
 @keyframes sway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
 #hero h1{font-size:clamp(2.6rem,7.5vw,5.2rem);font-weight:900;letter-spacing:.02em;position:relative;
   background:linear-gradient(120deg,var(--bamboo-d),var(--bamboo) 55%,#7bbf6d);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -122,6 +122,7 @@ h2{font-size:clamp(1.9rem,4.5vw,3.2rem);line-height:1.15;margin:16px 0 14px;font
 .fam .role{font-size:.75rem;letter-spacing:.18em;color:#8aa091;font-weight:800}
 .fam h3{margin:8px 0 6px;font-size:1.06rem}
 .fam p{font-size:.83rem;color:#4c6654;line-height:1.6}
+.fam:nth-child(-n+3) .role::after{content:' · NEW';color:var(--cny)}
 
 /* ===== 评价 ===== */
 .review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:44px}
@@ -165,12 +166,89 @@ h2{font-size:clamp(1.9rem,4.5vw,3.2rem);line-height:1.15;margin:16px 0 14px;font
 footer{padding:46px 6vw;text-align:center;color:#5c7563;font-size:.8rem;line-height:2;background:#e7f1e2}
 footer b{color:var(--bamboo-d)}
 
+/* ===== 新年限定 ===== */
+:root{--cny:#c8102e;--cny-d:#9b0b20}
+.lantern{position:absolute;top:40px;width:52px;text-align:center;transform-origin:top center;animation:lan 4s ease-in-out infinite;z-index:110;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(155,11,32,.3))}
+.lantern.l{left:3vw}.lantern.r{right:3vw;animation-delay:-2s}
+.lantern .string{width:2px;height:16px;background:#a33;margin:0 auto}
+.lantern .body{width:44px;height:34px;margin:0 auto;background:radial-gradient(ellipse at 50% 40%,#ff5a5a,var(--cny) 70%);border-radius:50%/46%;position:relative;border:1px solid rgba(120,0,10,.4)}
+.lantern .body::before,.lantern .body::after{content:'';position:absolute;left:-4px;right:-4px;height:5px;background:var(--gold);border-radius:3px}
+.lantern .body::before{top:-3px}.lantern .body::after{bottom:-3px}
+.lantern .tass{width:3px;height:12px;background:var(--gold);margin:2px auto 0;border-radius:0 0 3px 3px}
+@keyframes lan{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.fest-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(120deg,var(--cny),var(--cny-d));color:#ffe9b0;padding:8px 20px;border-radius:22px;font-size:.85rem;font-weight:900;letter-spacing:.12em;box-shadow:0 8px 22px rgba(200,16,46,.32);margin-bottom:20px}
+.fest-badge .dot{width:8px;height:8px;border-radius:50%;background:#ffe9b0;animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.count-card{margin-top:22px;background:rgba(255,255,255,.92);border:1px solid rgba(200,16,46,.18);border-radius:18px;padding:14px 26px;display:inline-flex;flex-direction:column;gap:6px;box-shadow:0 12px 30px rgba(155,11,32,.12)}
+.count-card .cc-t{font-size:.78rem;color:var(--cny-d);font-weight:900;letter-spacing:.2em}
+.count-card .cc-n{font-variant-numeric:tabular-nums;font-weight:900;font-size:1.3rem;color:var(--bamboo-d)}
+.count-card .cc-n b{color:var(--cny);font-size:1.5rem}
+#fw{position:absolute;inset:0;pointer-events:none;z-index:3}
+#hero .cane-row{z-index:1}
+
+/* ===== 客服 ===== */
+#kefu{position:fixed;right:18px;bottom:22px;z-index:300;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+#kefu .kf-card{width:min(300px,84vw);background:var(--white);border-radius:20px;box-shadow:0 20px 54px rgba(31,92,51,.22);padding:20px;opacity:0;transform:translateY(14px) scale(.96);pointer-events:none;transition:.3s;border-top:5px solid var(--bamboo)}
+#kefu.open .kf-card{opacity:1;transform:none;pointer-events:auto}
+.kf-head{display:flex;gap:12px;align-items:center}
+.kf-head img{width:54px;height:54px;border-radius:50%;border:3px solid var(--bamboo-l);object-fit:cover}
+.kf-head .nm{font-weight:900;font-size:1rem}
+.kf-head .st{font-size:.76rem;color:#2e9e4f;font-weight:800}
+.kf-head .st::before{content:'●';margin-right:4px;animation:blink 1.4s infinite}
+.kf-qq{margin:14px 0 10px;background:#f2f8ee;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-variant-numeric:tabular-nums}
+.kf-qq b{font-size:1.05rem;letter-spacing:.04em;color:var(--bamboo-d)}
+.kf-qq button{background:var(--bamboo);color:#fff;border:none;border-radius:16px;padding:6px 14px;font-weight:800;font-size:.8rem;cursor:pointer}
+.kf-note{font-size:.75rem;color:#8aa091;line-height:1.7}
+#kfBtn{width:60px;height:60px;border-radius:50%;border:none;background:var(--white);box-shadow:0 12px 30px rgba(31,92,51,.26);cursor:pointer;position:relative;transition:transform .2s}
+#kfBtn:hover{transform:scale(1.08)}
+#kfBtn img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+#kfBtn .ring{position:absolute;inset:-5px;border:3px solid var(--bamboo);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+#kfBtn .badge{position:absolute;top:-4px;right:-4px;background:var(--cny);color:#fff;font-size:.68rem;font-weight:900;padding:2px 7px;border-radius:10px;border:2px solid #fff}
+.kf-toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--bamboo-d);color:#fff;padding:10px 22px;border-radius:22px;font-size:.88rem;font-weight:800;opacity:0;pointer-events:none;transition:.3s;z-index:400}
+.kf-toast.show{opacity:1}
+
+/* ===== 赵大仙情书彩蛋 ===== */
+.fam.lovey{cursor:pointer;position:relative}
+.fam.lovey::after{content:'💌 藏有一封情书';display:block;margin-top:10px;font-size:.72rem;color:var(--cny);font-weight:900;letter-spacing:.05em}
+.fam.lovey:hover{transform:translateY(-6px) rotate(-1deg)}
+#poemModal{position:fixed;inset:0;background:rgba(15,40,22,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:350;padding:18px}
+#poemModal.show{display:flex}
+.scroll-frame{position:relative;max-width:920px;width:100%;background:linear-gradient(180deg,#fbf7ea,#f4edd8);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 0 60px rgba(180,160,110,.25);overflow:hidden}
+.scroll-frame::before,.scroll-frame::after{content:'';position:absolute;top:0;bottom:0;width:26px;background:linear-gradient(90deg,#5a4632,#7a6248,#5a4632);z-index:2;box-shadow:0 0 12px rgba(0,0,0,.35)}
+.scroll-frame::before{left:0;border-radius:14px 0 0 14px}
+.scroll-frame::after{right:0;border-radius:0 14px 14px 0}
+.leafbg{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.poem-scroll{overflow-x:auto;overflow-y:hidden;padding:38px 56px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;height:min(66vh,560px)}
+.poem-scroll::-webkit-scrollbar{display:none}
+.poem-inner{writing-mode:vertical-rl;margin:0 auto}
+.verse{writing-mode:vertical-rl;display:block;font-size:clamp(.98rem,1.9vw,1.14rem);color:#3a3226;letter-spacing:.12em;line-height:1.9;padding:0 .32em;margin-left:.55em;font-family:"Kaiti SC","STKaiti","KaiTi",serif;opacity:0;transform:translateY(-14px);transition:opacity .7s ease,transform .7s ease;border-right:1px solid rgba(90,70,50,.14)}
+.verse.on{opacity:1;transform:none}
+.verse.love{color:var(--cny-d);font-weight:700}
+.sign-block{writing-mode:vertical-rl;padding-left:.6em}
+.sign-block .sg-txt{font-size:1.12rem;color:#3a3226;letter-spacing:.22em;font-family:"Kaiti SC","STKaiti","KaiTi",serif}
+.seal{width:60px;height:60px;background:var(--cny);color:#fff;border-radius:8px;display:inline-grid;place-items:center;font-weight:900;font-size:.92rem;letter-spacing:.08em;line-height:1.3;text-align:center;transform:rotate(8deg) scale(3);opacity:0;transition:transform .5s cubic-bezier(.2,1.6,.4,1),opacity .3s;box-shadow:0 4px 10px rgba(155,11,32,.4);writing-mode:horizontal-tb;font-family:"Kaiti SC","STKaiti","KaiTi",serif;margin-top:14px}
+.seal.stamp{transform:rotate(8deg) scale(1);opacity:1}
+.poem-note{background:rgba(31,92,51,.92);color:#eaf4e6;font-size:.82rem;line-height:1.8;padding:12px 18px;margin:0 56px;border-radius:12px;opacity:0;transform:translateY(10px);transition:.6s;position:relative;z-index:3}
+.poem-note.show{opacity:1;transform:none}
+.poem-note b{color:var(--gold)}
+.poem-close{position:absolute;bottom:14px;right:38px;z-index:4;background:rgba(31,92,51,.92);color:#fff;border:none;border-radius:18px;padding:8px 20px;font-weight:800;cursor:pointer;font-size:.85rem;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.poem-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:4;color:rgba(58,50,38,.55);font-size:.75rem;letter-spacing:.15em;pointer-events:none}
+@media(max-width:720px){
+  .poem-scroll{padding:36px 44px}
+  .poem-note{margin:0 44px}
+  .verse{font-size:1.02rem}
+}
+
 @media(max-width:720px){
   section{padding:80px 6vw}
   .stage-inner{gap:22px}
   .stage-art{width:52vw;height:52vw}
   .stage-steps{min-height:230px}
   .scroll-cue{display:none}
+  .lantern{width:40px;transform:scale(.8)}
+  .lantern.l{left:1vw}.lantern.r{right:1vw}
+  .fam-grid{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
@@ -178,20 +256,28 @@ footer b{color:var(--bamboo-d)}
 <div id="progress"></div>
 
 <nav id="nav">
+  <div class="lantern l"><div class="string"></div><div class="body"></div><div class="tass"></div></div>
+  <div class="lantern r"><div class="string"></div><div class="body"></div><div class="tass"></div></div>
   <div class="logo">🌾 蔗糖 飞机杯™</div>
   <div class="links">
-    <a href="#craft">手搓工艺</a><a href="#feat">特性</a><a href="#family">家人</a><a href="#reviews">评价</a><a href="#law">协议</a>
+    <a href="#craft">手搓工艺</a><a href="#feat">特性</a><a href="#family">家族</a><a href="#reviews">评价</a><a href="#law">协议</a>
   </div>
   <button class="buy-mini buy-link">立即购买</button>
 </nav>
 
 <!-- HERO -->
 <section id="hero">
+  <canvas id="fw"></canvas>
+  <div class="fest-badge reveal"><span class="dot"></span><span id="festTxt">跨年限定 · 甜到过年</span></div>
   <p class="kicker reveal">SUGARCANE AIRPLANE SYSTEMS · 严选甘蔗</p>
   <h1 class="reveal d1">蔗糖飞机杯™</h1>
   <p class="slogan reveal d2">我能不能大声说话！<span class="hl">——不能，嘴里含着 186°C 的甜。</span></p>
-  <p class="sub reveal d3">别名嚏蔗，官方认证甘蔗。心灵终结都戒不掉的这一口。</p>
+  <p class="sub reveal d3">别名嚏蔗，官方认证甘蔗。心灵终结都戒不掉的这一口。跨年版已上线，甜度足够撑到过年。</p>
   <div class="price-tag reveal d3"><b>¥21.2</b><small>苏维埃忠实粉丝价（吗？）· 信仰年审中</small></div>
+  <div class="count-card reveal d3">
+    <div class="cc-t" id="ccTitle">距 2027 春节</div>
+    <div class="cc-n" id="ccNum">正在校准农历…</div>
+  </div>
   <div class="cane-row">
     <div class="cane"></div><div class="cane"></div><div class="cane"></div><div class="cane"></div>
     <div class="cane"></div><div class="cane"></div><div class="cane"></div>
@@ -286,13 +372,16 @@ footer b{color:var(--bamboo-d)}
 <!-- 家人 -->
 <section id="family">
   <p class="kicker reveal">FAMILY · 户口本认证</p>
-  <h2 class="reveal">全家都甜，<span class="hl">一个不落。</span></h2>
-  <p class="lead reveal d1">本产品家庭关系已通过民政部门（暮云阁分部）认证。禁止说蔗糖是孤儿。</p>
+  <h2 class="reveal">家族壮大，<span class="hl">甜度翻倍。</span></h2>
+  <p class="lead reveal d1">本产品家庭关系已通过民政部门（暮云阁分部）认证，2027 跨年扩编新增三名成员。禁止说蔗糖是孤儿。</p>
   <div class="fam-grid">
-    <div class="fam reveal"><div class="role">男友</div><h3>赵大仙</h3><p>大声说话申请被驳回 212 次，均为含糖所致。</p></div>
-    <div class="fam reveal d1"><div class="role">女友</div><h3>猫姬</h3><p>认证方式：喵。翻译：不烧心。</p></div>
-    <div class="fam reveal d2"><div class="role">老公</div><h3>国家特级不保护废物</h3><p>每次签到都"吱"，甜度稳定 +1。</p></div>
-    <div class="fam reveal d3"><div class="role">老婆</div><h3>何志军</h3><p>后端工程师，负责本品甜度接口，SLA 99.99%。</p></div>
+    <div class="fam reveal"><div class="role">哥哥</div><h3>王梓诚</h3><p>家族长子，实名入册。新年职责：家族群红包首发位。</p></div>
+    <div class="fam reveal d1"><div class="role">家族新成员</div><h3>大尾巴赤狐 SeCa</h3><p>尾巴大，福气大。新年运势：摇尾招财，负责护送年货。</p></div>
+    <div class="fam reveal d2"><div class="role">家族新成员</div><h3>老猪嘎嘎</h3><p>家族福将，笑声即签名。虽然叫老猪，但 2027 是羊年——不影响他过年负责吃。</p></div>
+    <div class="fam lovey reveal d3" id="zhaoCard" title="点开看看"><div class="role">男友</div><h3>赵大仙</h3><p>大声说话申请被驳回 212 次，均为含糖所致。</p></div>
+    <div class="fam reveal d4"><div class="role">女友</div><h3>猫姬</h3><p>认证方式：喵。翻译：不烧心。</p></div>
+    <div class="fam reveal d4"><div class="role">老公</div><h3>国家特级不保护废物</h3><p>每次签到都"吱"，甜度稳定 +1。</p></div>
+    <div class="fam reveal d4"><div class="role">老婆</div><h3>何志军</h3><p>后端工程师，负责本品甜度接口，SLA 99.99%。</p></div>
     <div class="fam reveal d4"><div class="role">老母</div><h3>暮云</h3><p>暮云阁阁主，冷链配送由本阁全程护航。</p></div>
   </div>
 </section>
@@ -309,6 +398,9 @@ footer b{color:var(--bamboo-d)}
     <div class="review reveal d3"><span class="meme">吱</span><div class="stars">★★★★★</div><p>"吱。"</p><div class="meta">— 国家特级不保护废物（老公）· 签到成功，甜度 +1</div></div>
     <div class="review reveal d4"><span class="meme">爱你老己</span><div class="stars">★★★☆☆</div><p>"用破碎的花做的。|葬花依在."</p><div class="meta">— 暮云（老母）· 扣两星原因未知，我们不敢问</div></div>
     <div class="review reveal d4"><span class="meme">友好型</span><div class="stars">★★★★★</div><p>"前额叶友好型产品。用过之后前额叶表示：这是它今年最放松的一天。"</p><div class="meta">— 嚏蔗本人（品控部长 · 打了个喷嚏）</div></div>
+    <div class="review reveal"><span class="meme">新年快乐</span><div class="stars">★★★★★</div><p>"作为哥哥，我实名担保：这只甜。红包可以不发，货必须到手。"</p><div class="meta">— 王梓诚（哥哥 · 家族群红包首发位）</div></div>
+    <div class="review reveal d1"><span class="meme">摇尾</span><div class="stars">★★★★★</div><p>"尾巴摇出了残影。年货我护送，甜度我担保。"</p><div class="meta">— 大尾巴赤狐 SeCa（家族新成员 · 尾巴很大）</div></div>
+    <div class="review reveal d2"><span class="meme">嘎嘎</span><div class="stars">★★★★☆</div><p>"嘎嘎嘎嘎嘎。"</p><div class="meta">— 老猪嘎嘎（家族新成员）· 翻译：好吃，扣一星是因为想吃第二只</div></div>
   </div>
 </section>
 
@@ -323,6 +415,8 @@ footer b{color:var(--bamboo-d)}
     <div class="acc-item reveal"><button class="acc-head">第四条 · 关于心灵控制</button><div class="acc-body">心灵终结的尤里心灵控制波对本品无效（它没有心灵，只有糖）。反向工程本品的尝试将被视为对甘蔗的挑衅。</div></div>
     <div class="acc-item reveal"><button class="acc-head">第五条 · 关于家庭关系</button><div class="acc-body">蔗糖的家庭关系（老公：国家特级不保护废物；老婆：何志军；老母：暮云）受本协议严格保护。任何声称"蔗糖是孤儿"的言论，将收到暮云阁律师函（用破碎的花写的）。</div></div>
     <div class="acc-item reveal"><button class="acc-head">第六条 · 最终解释权</button><div class="acc-body">本协议最终解释权归甘蔗本人所有。甘蔗本人表示：？？？我不是一根甘蔗吗。如认为本页面冒犯了您——那可能真是故意的，但法律责任我们已经在这一条里写明不承担了，感谢阅读到这里。</div></div>
+    <div class="acc-item reveal"><button class="acc-head">第七条 · 关于家族扩编</button><div class="acc-body">2027 跨年，蔗糖家族正式扩编，新增：哥哥王梓诚、大尾巴赤狐 SeCa、老猪嘎嘎。三位的入册手续已由暮云阁分部盖章，年货已由大尾巴赤狐 SeCa 全程尾巴护送。严禁挑拨新老成员关系——大家含着糖，都是一家人。</div></div>
+    <div class="acc-item reveal"><button class="acc-head">第八条 · 关于客服</button><div class="acc-body">右下角客服按钮直通蔗糖本人（QQ：3797487365，本人自愿公开）。添加好友请备注暗号"吱"，否则不予通过。客服在线时间：看心情。禁止凌晨发"在吗"——他会在凌晨四点回复"不在"。咨询"飞机杯怎么用"的，将直接转接心灵终结尤里热线。</div></div>
   </div>
 </section>
 
@@ -332,7 +426,7 @@ footer b{color:var(--bamboo-d)}
   <h2 class="reveal">爱你老己，<span class="hl">从一只甜的开始。</span></h2>
   <div class="buy-box reveal">
     <div class="price">¥21.2</div>
-    <div class="stock">⚡ 库存紧张：仅剩 212 只（库存状态：信仰年审中）</div>
+    <div class="stock">⚡ 跨年特供：前 212 名加赠电子春联一副（见下方客服领取）</div>
     <button class="buy-btn buy-link">立即购买</button>
     <div class="buy-note">下单即视为已阅读并假装同意《用户协议》第 212 版全部条款</div>
   </div>
@@ -341,8 +435,70 @@ footer b{color:var(--bamboo-d)}
 <footer>
   <b>SUGARCANE AIRPLANE SYSTEMS</b> 是一个不存在的公司。蔗糖® 是真实存在的二糖（C₁₂H₂₂O₁₁），与本页面无任何关联，别去咬屏幕。<br>
   本产品不存在。本页面不存在。你滚动页面留下的糖渍，已被嚏蔗舔干净（他打了个喷嚏）。<br>
+  2027 跨年版 · 蔗糖家族全体（王梓诚 / 大尾巴赤狐 SeCa / 老猪嘎嘎 / 赵大仙 / 猫姬 / 国家特级不保护废物 / 何志军 / 暮云）祝您：节节高，岁岁甜。<br>
   版权所有 © 212 蔗糖事业部 × 暮云阁冷链 × rxsend 第 7 区蔗农合作社 · 翻版必究，翻船不究
 </footer>
+
+<!-- 客服 -->
+<div id="kefu">
+  <div class="kf-card">
+    <div class="kf-head">
+      <img src="data:image/jpeg;base64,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" alt="蔗糖本人头像">
+      <div>
+        <div class="nm">嚏蔗（蔗糖本人）</div>
+        <div class="st">在线（状态：看心情）</div>
+      </div>
+    </div>
+    <div class="kf-qq">
+      <div><small style="color:#8aa091">QQ 号</small><br><b>3797487365</b></div>
+      <button id="kfCopy">复制</button>
+    </div>
+    <div class="kf-note">头像取自 QQ 官方公开接口，昵称接口需登录暂无法读取，由本人自报家门。加好友备注暗号"吱"。咨询售后请直接喊"我能不能大声说话"，客服会回你"不能"。</div>
+  </div>
+  <button id="kfBtn" aria-label="联系蔗糖客服">
+    <span class="ring"></span>
+    <img src="data:image/jpeg;base64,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" alt="客服头像">
+    <span class="badge">客服</span>
+  </button>
+</div>
+<div class="kf-toast" id="kfToast">QQ 号已复制，记得备注暗号"吱"</div>
+
+<!-- 赵大仙情书 -->
+<div id="poemModal">
+  <div class="scroll-frame">
+    <button class="poem-close" id="poemClose">收起情书</button>
+    <div class="poem-scroll" id="poemScroll">
+      <div class="poem-inner" id="poemInner">
+        <div class="verse love">蔗糖啊，你就是我的唯一。</div>
+        <div class="verse">除了你，我皆无欲求。</div>
+        <div class="verse love">蔗糖啊，你忠实地陪伴着我，</div>
+        <div class="verse">直至现在也没有一丝改变。</div>
+        <div class="verse">当我的灵魂徘徊于深渊之底时，</div>
+        <div class="verse">唯有你相伴在我的身旁，守护着我。</div>
+        <div class="verse">我又怎能埋怨你呢。</div>
+        <div class="verse love">蔗糖啊，你绝不会从我的身旁遁走。</div>
+        <div class="verse">我终于能够表达对你的尊敬。</div>
+        <div class="verse">现在也认识到了你的存在。</div>
+        <div class="verse">而你只是存在于世，就已那么美丽。</div>
+        <div class="verse love">蔗糖啊，你就像那从未离开</div>
+        <div class="verse">我那贫苦的心之火炉旁的人一样。</div>
+        <div class="verse">比我那身为至爱的恋人还要多情。</div>
+        <div class="verse">我知道在我迈向死亡的那一天，</div>
+        <div class="verse">你会进到我的内心深处，</div>
+        <div class="verse">与我并排躺下。</div>
+        <div class="sign-block">
+          <span class="sg-txt">——赵大仙 致 蔗糖</span>
+          <span class="seal" id="poemSeal">大仙<br>亲笔</span>
+        </div>
+      </div>
+    </div>
+    <div class="poem-hint">← 左滑读到最后，有惊喜 →</div>
+    <div class="poem-note" id="poemNote">
+      📜 本诗改编自弗朗西斯·雅姆《为爱痛苦而祈祷》（《废墟图书馆》罗兰之诗同款）。原诗把一生献给了<b>"痛苦"</b>，赵大仙只改了一个词，把它献给了<b>"蔗糖"</b>——从痛苦到蔗糖，甜度翻了 212 倍。<br>
+      民政部门（暮云阁分部）备注：真情实感，予以备案。赵大仙"大声说话"申请状态：<b>因过于深情，继续驳回</b>。
+    </div>
+  </div>
+</div>
 
 <!-- 弹窗 -->
 <div id="modal">
@@ -415,7 +571,8 @@ const script = [
   ['🧠','心灵控制进度 99%…','失败。尤里宣布放弃：这杯没有心灵，只有糖。'],
   ['🌾','订单已提交至第 7 区蔗田','正在由 Gmod 物理引擎压测你的支付能力…'],
   ['🍬','下单失败','库存已被"苏维埃忠实粉丝（吗？）"整体征用。下次补货时间：信仰年审通过之日。'],
-  ['🌿','大结果','虽然没买成，但你完整看完了整个流程——这就是平凡生活里的大结果。爱你老己，明天见。'],
+  ['🦊','年货加急中','大尾巴赤狐 SeCa 已用尾巴打包年货，王梓诚正在发红包，老猪嘎嘎正在……吃。'],
+  ['🌿','大结果','虽然没买成，但你完整看完了整个流程——这就是平凡生活里的大结果。新年快乐，爱你老己，明年见。'],
 ];
 let si = 0;
 document.querySelectorAll('.buy-link').forEach(b => b.onclick = () => {
@@ -428,6 +585,157 @@ function showStep(){
 }
 document.getElementById('mClose').onclick = () => { clearTimeout(showStep._t); modal.classList.remove('show'); };
 modal.onclick = e => { if (e.target === modal){ clearTimeout(showStep._t); modal.classList.remove('show'); } };
+
+// ===== 赵大仙情书 =====
+(function poem(){
+  const modal = document.getElementById('poemModal');
+  const scroller = document.getElementById('poemScroll');
+  const verses = [...document.querySelectorAll('#poemInner .verse')];
+  const seal = document.getElementById('poemSeal');
+  const note = document.getElementById('poemNote');
+  let autoTimer = null, noteShown = false;
+  const items = [...document.querySelectorAll('#poemInner > *')];  // 17 句 + 落款
+  const signBlock = items[items.length - 1];
+  let idx = 0;
+  function finish(){
+    if (noteShown) return;
+    noteShown = true;
+    clearTimeout(autoTimer);
+    seal.classList.add('stamp');
+    setTimeout(() => note.classList.add('show'), 450);
+  }
+  function advance(){
+    if (noteShown) return;
+    idx = Math.min(items.length - 1, idx + 1);
+    items[idx].scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+    if (items[idx] === signBlock){ finish(); return; }
+    autoTimer = setTimeout(advance, 1150);
+  }
+  function open(){
+    modal.classList.add('show');
+    noteShown = false; idx = 0;
+    clearTimeout(autoTimer);
+    seal.classList.remove('stamp'); note.classList.remove('show');
+    verses.forEach(v => v.classList.remove('on'));
+    // 定位到第一句（vertical-rl 各浏览器 scrollLeft 方向不一，用 scrollIntoView 兜底）
+    requestAnimationFrame(() => items[0].scrollIntoView({block:'nearest', inline:'center'}));
+    // 逐列浮现
+    verses.forEach((v, i) => setTimeout(() => v.classList.add('on'), 200 + i * 120));
+    // 浮现完后开始"逐句念诗"式自动推进，用户一动就停
+    autoTimer = setTimeout(advance, 200 + verses.length * 120 + 600);
+  }
+  function stopAuto(){ clearTimeout(autoTimer); }
+  document.getElementById('zhaoCard').onclick = open;
+  document.getElementById('poemClose').onclick = () => { stopAuto(); modal.classList.remove('show'); };
+  modal.onclick = e => { if (e.target === modal){ stopAuto(); modal.classList.remove('show'); } };
+  // 手动滑到落款也能触发盖章
+  new IntersectionObserver(es => { if (es[0].isIntersecting && modal.classList.contains('show')) finish(); }, {threshold:.6}).observe(signBlock);
+  // 用户一碰卷轴就停掉自动念诗
+  ['touchstart','wheel','mousedown'].forEach(ev => scroller.addEventListener(ev, stopAuto, {passive:true}));
+})();
+
+// ===== 节日系统：跨年 -> 春节自动切换 =====
+(function festive(){
+  const now = new Date();
+  const y = now.getFullYear();
+  // 2027 春节(正月初一) = 2027-02-06
+  const spring = new Date(2027, 1, 6);
+  const NY = new Date(2027, 0, 1);
+  const lanternEnd = new Date(2027, 1, 12); // 元宵后收灯
+  const badge = document.getElementById('festTxt');
+  const ccT = document.getElementById('ccTitle');
+  const ccN = document.getElementById('ccNum');
+  let mode = 'spring'; // 默认: 倒计时到春节
+  if (now < NY){ mode = 'ny'; }
+  else if (now >= spring && now < lanternEnd){ mode = 'cny'; }
+  else if (now >= lanternEnd){ mode = 'normal'; }
+  if (mode === 'ny'){ badge.textContent = '跨年倒计时 · 甜到过年'; }
+  else if (mode === 'cny'){ badge.textContent = '新春特供 · 恭贺新禧'; ccT.textContent = '新春快乐'; }
+  else if (mode === 'normal'){ badge.textContent = '全年常供 · 节节高'; }
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    const n = new Date();
+    if (mode === 'ny'){
+      const d = NY - n;
+      ccT.textContent = '距 2027 元旦';
+      ccN.innerHTML = `<b>${Math.floor(d/864e5)}</b> 天 ${pad(Math.floor(d/36e5)%24)} 时 ${pad(Math.floor(d/6e4)%60)} 分 ${pad(Math.floor(d/1e3)%60)} 秒`;
+    } else if (mode === 'spring'){
+      const d = spring - n;
+      ccT.textContent = '距 2027 春节（甜到过年）';
+      ccN.innerHTML = `<b>${Math.floor(d/864e5)}</b> 天 ${pad(Math.floor(d/36e5)%24)} 时 ${pad(Math.floor(d/6e4)%60)} 分 ${pad(Math.floor(d/1e3)%60)} 秒`;
+    } else if (mode === 'cny'){
+      ccN.innerHTML = `<b>🧧 新春大吉</b> 节节高，岁岁甜`;
+    } else {
+      ccT.textContent = '全年常供';
+      ccN.innerHTML = `<b>212</b> 天后进入下一个春节周期`;
+    }
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+// ===== 烟花（hero 区域，滚出视口自动暂停）=====
+(function fireworks(){
+  const cv = document.getElementById('fw'), cx = cv.getContext('2d');
+  const hero = document.getElementById('hero');
+  let W, H, running = false, parts = [], last = 0;
+  function size(){ W = cv.width = hero.clientWidth; H = cv.height = hero.clientHeight; }
+  size(); addEventListener('resize', size);
+  const colors = ['#c8102e','#e8c15a','#3e8e4e','#ff7a59','#ffe9b0'];
+  function boom(x, y){
+    const c = colors[Math.random()*colors.length|0];
+    const n = 36 + Math.random()*20|0;
+    for (let i=0;i<n;i++){
+      const a = i/n*Math.PI*2, sp = 2 + Math.random()*3.2;
+      parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,c});
+    }
+  }
+  function loop(t){
+    if (!running) return;
+    cx.clearRect(0,0,W,H);
+    if (t - last > 1400 + Math.random()*1200){ last = t; boom(W*0.15 + Math.random()*W*0.7, H*0.12 + Math.random()*H*0.3); }
+    parts = parts.filter(p => p.life > 0);
+    for (const p of parts){
+      p.x += p.vx; p.y += p.vy; p.vy += 0.045; p.vx *= 0.985; p.life -= 0.012;
+      cx.globalAlpha = Math.max(0, p.life);
+      cx.fillStyle = p.c;
+      cx.beginPath(); cx.arc(p.x, p.y, 2.4, 0, 7); cx.fill();
+    }
+    cx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  }
+  new IntersectionObserver(es => {
+    const vis = es[0].isIntersecting;
+    if (vis && !running){ running = true; last = 0; requestAnimationFrame(loop); }
+    if (!vis){ running = false; }
+  }).observe(hero);
+  hero.addEventListener('click', e => {
+    if (e.target.closest('button, a, .price-tag, .count-card')) return;
+    boom(e.clientX, e.clientY - hero.getBoundingClientRect().top);
+  });
+})();
+
+// ===== 客服 =====
+(function kefu(){
+  const box = document.getElementById('kefu');
+  const toast = document.getElementById('kfToast');
+  document.getElementById('kfBtn').onclick = () => box.classList.toggle('open');
+  document.getElementById('kfCopy').onclick = () => {
+    const qq = '3797487365';
+    const done = () => { toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(qq).then(done).catch(() => fallback());
+    } else fallback();
+    function fallback(){
+      const ta = document.createElement('textarea');
+      ta.value = qq; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  };
+  document.addEventListener('click', e => {
+    if (!box.contains(e.target)) box.classList.remove('open');
+  });
+})();
 </script>
 </body>
 </html>
